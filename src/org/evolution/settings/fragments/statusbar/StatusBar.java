@@ -21,6 +21,7 @@ import android.widget.Toast;
 import androidx.preference.Preference;
 import androidx.preference.Preference.OnPreferenceChangeListener;
 import androidx.preference.PreferenceCategory;
+import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
 
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
@@ -52,6 +53,7 @@ public class StatusBar extends SettingsPreferenceFragment implements
 
     private static final String KEY_BLUETOOTH_BATTERY_STATUS = "bluetooth_show_battery";
     private static final String KEY_CLOCK_CHIP = "statusbar_clock_chip";
+    private static final String KEY_CUTOUT_PROGRESS = "cutout_progress_enabled";
     private static final String KEY_ICONS_CATEGORY = "status_bar_icons_category";
     private static final String QUICK_PULLDOWN = "qs_quick_pulldown";
     private static final String STATUS_BAR_CLOCK_STYLE = "status_bar_clock";
@@ -158,6 +160,17 @@ public class StatusBar extends SettingsPreferenceFragment implements
 
         if (!DeviceUtils.deviceSupportsBluetooth(context)) {
             mIconsCategory.removePreference(mBluetoothBatteryStatus);
+        }
+
+        // pdx237 (va may bezel camera): khong co punch-hole - an Cutout Progress.
+        Preference cutoutProgress = findPreference(KEY_CUTOUT_PROGRESS);
+        if (cutoutProgress != null && !DeviceUtils.hasDisplayCutout(context)) {
+            PreferenceGroup parent = cutoutProgress.getParent();
+            if (parent != null) {
+                parent.removePreference(cutoutProgress);
+            } else {
+                prefScreen.removePreference(cutoutProgress);
+            }
         }
 
         mClockChip = findPreference(KEY_CLOCK_CHIP);

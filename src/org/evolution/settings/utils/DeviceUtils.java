@@ -18,6 +18,16 @@ import android.view.Surface;
 
 public class DeviceUtils {
 
+    /** True neu DisplayCutout thuc su ton tai (punch-hole / notch). pdx237 = false. */
+    public static boolean hasDisplayCutout(Context context) {
+        Display display = context.getDisplay();
+        if (display == null) {
+            return false;
+        }
+        DisplayCutout cutout = display.getCutout();
+        return cutout != null && !cutout.isEmpty();
+    }
+
     /* returns whether the device has a centered display cutout or not. */
     public static boolean hasCenteredCutout(Context context) {
         Display display = context.getDisplay();
