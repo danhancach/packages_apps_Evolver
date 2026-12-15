@@ -86,9 +86,10 @@ class DynamicBar : SettingsPreferenceFragment() {
     }
 
     private fun getDisabledEvents(): Set<String> {
+        // null = chua ghi -> mac dinh ROM; "" = user bat het event
         val json = Settings.Secure.getStringForUser(
             resolver, SETTINGS_KEY_EVENTS, UserHandle.USER_CURRENT
-        ) ?: return emptySet()
+        ) ?: return DEFAULT_DISABLED_EVENTS
 
         if (json.isBlank()) return emptySet()
 
@@ -150,31 +151,57 @@ class DynamicBar : SettingsPreferenceFragment() {
         private const val SETTINGS_KEY_BATTERY_CHIP_MODE =
             Settings.Secure.AX_DYNAMIC_BAR_KEYGUARD_BATTERY_CHIP_MODE
 
+        // Mac dinh ROM = thiet lap pdx237 tren may
+        private const val DEFAULT_ENABLED = 1
+        private const val DEFAULT_CHIP_STYLE = 0
+        private const val DEFAULT_KEYGUARD_ENABLED = 1
+        private const val DEFAULT_KEYGUARD_MUSIC_PILL = 1
+        private const val DEFAULT_COMPACT_NOTIFICATIONS = 1
+        private const val DEFAULT_BATTERY_CHIP_MODE = 2 // Always show
+        private val DEFAULT_DISABLED_EVENTS = setOf(
+            "biometric_unlock",
+            "app_switch",
+            "torch",
+            "clipboard",
+            "vpn",
+            "ringer",
+            "hotspot",
+            "bluetooth",
+            "charging",
+            "sports",
+        )
+
         @JvmStatic
         fun reset(context: Context) {
             val resolver = context.contentResolver
             Settings.Secure.putIntForUser(
-                resolver, SETTINGS_KEY_ENABLED, 0,
+                resolver, SETTINGS_KEY_ENABLED, DEFAULT_ENABLED,
                 UserHandle.USER_CURRENT
             )
             Settings.Secure.putIntForUser(
-                resolver, SETTINGS_KEY_CHIP_STYLE, 0,
+                resolver, SETTINGS_KEY_CHIP_STYLE, DEFAULT_CHIP_STYLE,
                 UserHandle.USER_CURRENT
             )
             Settings.Secure.putIntForUser(
-                resolver, SETTINGS_KEY_KEYGUARD_ENABLED, 1,
+                resolver, SETTINGS_KEY_KEYGUARD_ENABLED, DEFAULT_KEYGUARD_ENABLED,
                 UserHandle.USER_CURRENT
             )
             Settings.Secure.putIntForUser(
-                resolver, SETTINGS_KEY_KEYGUARD_MUSIC_PILL, 0,
+                resolver, SETTINGS_KEY_KEYGUARD_MUSIC_PILL, DEFAULT_KEYGUARD_MUSIC_PILL,
                 UserHandle.USER_CURRENT
             )
             Settings.Secure.putIntForUser(
-                resolver, SETTINGS_KEY_COMPACT_NOTIFICATIONS, 1,
+                resolver, SETTINGS_KEY_COMPACT_NOTIFICATIONS, DEFAULT_COMPACT_NOTIFICATIONS,
                 UserHandle.USER_CURRENT
             )
             Settings.Secure.putIntForUser(
-                resolver, SETTINGS_KEY_BATTERY_CHIP_MODE, 1,
+                resolver, SETTINGS_KEY_BATTERY_CHIP_MODE, DEFAULT_BATTERY_CHIP_MODE,
+                UserHandle.USER_CURRENT
+            )
+            Settings.Secure.putStringForUser(
+                resolver,
+                SETTINGS_KEY_EVENTS,
+                JSONArray(DEFAULT_DISABLED_EVENTS.toList()).toString(),
                 UserHandle.USER_CURRENT
             )
         }

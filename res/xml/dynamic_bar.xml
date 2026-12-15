@@ -27,7 +27,7 @@
         android:key="ax_dynamic_bar_enabled"
         android:title="@string/dynamic_bar"
         android:summary="@string/dynamic_bar_summary"
-        android:defaultValue="false" />
+        android:defaultValue="true" />
 
     <org.evolution.settings.preferences.SecureSettingListPreference
         android:key="ax_dynamic_bar_chip_style"
@@ -54,7 +54,7 @@
             android:key="ax_dynamic_bar_keyguard_music_pill"
             android:title="@string/dynamic_bar_keyguard_music_pill"
             android:summary="@string/dynamic_bar_keyguard_music_pill_summary"
-            android:defaultValue="false"
+            android:defaultValue="true"
             android:dependency="ax_dynamic_bar_keyguard_enabled" />
 
         <org.evolution.settings.preferences.SecureSettingListPreference
@@ -64,7 +64,7 @@
             android:dialogTitle="@string/dynamic_bar_keyguard_battery_chip"
             android:entries="@array/dynamic_bar_keyguard_battery_chip_entries"
             android:entryValues="@array/dynamic_bar_keyguard_battery_chip_values"
-            android:defaultValue="1"
+            android:defaultValue="2"
             android:dependency="ax_dynamic_bar_keyguard_enabled" />
     </PreferenceCategory>
 
@@ -162,7 +162,7 @@
             android:title="@string/dynamic_bar_event_sports"
             android:summary="@string/dynamic_bar_event_sports_summary"
             android:icon="@drawable/ic_sports_score"
-            android:defaultValue="true" />
+            android:defaultValue="false" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -175,63 +175,63 @@
             android:title="@string/dynamic_bar_event_charging"
             android:summary="@string/dynamic_bar_event_charging_summary"
             android:icon="@drawable/ic_battery_charging_full"
-            android:defaultValue="true" />
+            android:defaultValue="false" />
 
         <SwitchPreferenceCompat
             android:key="event_bluetooth"
             android:title="@string/dynamic_bar_event_bluetooth"
             android:summary="@string/dynamic_bar_event_bluetooth_summary"
             android:icon="@drawable/ic_bluetooth"
-            android:defaultValue="true" />
+            android:defaultValue="false" />
 
         <SwitchPreferenceCompat
             android:key="event_hotspot"
             android:title="@string/dynamic_bar_event_hotspot"
             android:summary="@string/dynamic_bar_event_hotspot_summary"
             android:icon="@drawable/ic_wifi_tethering"
-            android:defaultValue="true" />
+            android:defaultValue="false" />
 
         <SwitchPreferenceCompat
             android:key="event_ringer"
             android:title="@string/dynamic_bar_event_ringer"
             android:summary="@string/dynamic_bar_event_ringer_summary"
             android:icon="@drawable/ic_vibration"
-            android:defaultValue="true" />
+            android:defaultValue="false" />
 
         <SwitchPreferenceCompat
             android:key="event_vpn"
             android:title="@string/dynamic_bar_event_vpn"
             android:summary="@string/dynamic_bar_event_vpn_summary"
             android:icon="@drawable/ic_vpn_key"
-            android:defaultValue="true" />
+            android:defaultValue="false" />
 
         <SwitchPreferenceCompat
             android:key="event_clipboard"
             android:title="@string/dynamic_bar_event_clipboard"
             android:summary="@string/dynamic_bar_event_clipboard_summary"
             android:icon="@drawable/ic_content_copy"
-            android:defaultValue="true" />
+            android:defaultValue="false" />
 
         <SwitchPreferenceCompat
             android:key="event_torch"
             android:title="@string/dynamic_bar_event_torch"
             android:summary="@string/dynamic_bar_event_torch_summary"
             android:icon="@drawable/ic_flashlight"
-            android:defaultValue="true" />
+            android:defaultValue="false" />
 
         <SwitchPreferenceCompat
             android:key="event_app_switch"
             android:title="@string/dynamic_bar_event_app_switch"
             android:summary="@string/dynamic_bar_event_app_switch_summary"
             android:icon="@drawable/ic_swap_horiz"
-            android:defaultValue="true" />
+            android:defaultValue="false" />
 
         <SwitchPreferenceCompat
             android:key="event_biometric_unlock"
             android:title="@string/dynamic_bar_event_biometric"
             android:summary="@string/dynamic_bar_event_biometric_summary"
             android:icon="@drawable/ic_fingerprint"
-            android:defaultValue="true" />
+            android:defaultValue="false" />
     </PreferenceCategory>
 
     <PreferenceCategory
